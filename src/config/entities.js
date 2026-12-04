@@ -21,6 +21,10 @@ export const ENTITY_CONFIG = {
     contactName: "Hassan Arif",
     contactPhone: "0422 959 486",
     contactEmail: "hassan@frontline.financial",
+    /* The business's name on the website, and the one inbox its website enquiries go to.
+       Each business only gets its own enquiries (Hassan, 4 Dec 2026; see /terms). */
+    brandName: "Frontline Financial Brokers",
+    enquiryEmail: "operations@frontline.financial",
     address: "86b Orange Street, Greystanes, NSW, 2145",
     creditGuidePath: "/credit-guide",
     privacyConsentPath: "/privacy-consent",
@@ -43,6 +47,8 @@ export const ENTITY_CONFIG = {
     contactName: "Sham",
     contactPhone: "0450 553 877",
     contactEmail: "sham@frontline.financial",
+    brandName: "Frontline Financial: Asset Solutions",
+    enquiryEmail: "hello@frontline.financial",
     address: "Level 49, 8 Parramatta Square, Parramatta NSW 2150",
     creditGuidePath: "/credit-guide-asset-solutions",
     privacyConsentPath: "/privacy-consent-asset-solutions",

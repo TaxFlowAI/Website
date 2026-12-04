@@ -2,6 +2,10 @@ import FooterLogo from "@/components/FooterLogo";
 import ComplianceFooter from "@/components/ComplianceFooter";
 import { SOCIAL } from "@/config/location";
 import { HOURS } from "@/config/business-hours";
+import { ENTITY, ENTITY_CONFIG } from "@/config/entities";
+
+const BROKERS_EMAIL = ENTITY_CONFIG[ENTITY.BROKERS].enquiryEmail;
+const ASSET_EMAIL = ENTITY_CONFIG[ENTITY.ASSET_SOLUTIONS].enquiryEmail;
 
 export default function LayoutFooter() {
   return (
@@ -49,7 +53,14 @@ export default function LayoutFooter() {
             <h4 className="text-sm font-bold uppercase tracking-wider text-white">Contact Us</h4>
             <ul className="mt-4 space-y-3 text-sm text-white/80">
               <li><a href="tel:+61422959486" className="transition-colors hover:text-[#00FCB8]">+61 422 959 486</a></li>
-              <li><a href="mailto:operations@frontline.financial" className="transition-colors hover:text-[#00FCB8]">operations@frontline.financial</a></li>
+              <li>
+                <span className="block text-white/60">Home loans</span>
+                <a href={`mailto:${BROKERS_EMAIL}`} className="transition-colors hover:text-[#00FCB8]">{BROKERS_EMAIL}</a>
+              </li>
+              <li>
+                <span className="block text-white/60">Vehicle, equipment &amp; personal finance</span>
+                <a href={`mailto:${ASSET_EMAIL}`} className="transition-colors hover:text-[#00FCB8]">{ASSET_EMAIL}</a>
+              </li>
               <li>Level 49, 8 Parramatta Square, Parramatta NSW 2150</li>
               <li>Calls and appointments: {HOURS.label}</li>
             </ul>
@@ -57,6 +68,11 @@ export default function LayoutFooter() {
         </div>
         <div className="mt-12 border-t border-white/20 pt-8">
           <p className="text-center text-xs font-bold uppercase tracking-wider text-white/60 sm:text-left">Legal</p>
+          <p className="mt-3 text-center text-sm text-white/70 sm:text-left">
+            Frontline Financial Brokers and Frontline Financial: Asset Solutions are separate businesses. Your enquiry goes
+            only to the one you contact.{" "}
+            <a href="/terms" className="text-white/90 underline transition-colors hover:text-[#00FCB8]">Website terms</a>
+          </p>
           <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:flex-wrap sm:justify-between sm:items-start">
             <div className="text-center sm:text-left">
               <p className="text-sm font-semibold text-white/90">Home Loans (Frontline Financial Brokers)</p>

@@ -16,7 +16,7 @@ export const CONTACT_FAQ = [
   },
   {
     q: "Who will I speak with?",
-    a: "Someone from our team first, to understand what you need. Hassan Arif leads home loans, refinancing and investment loans at Frontline Financial Brokers, and you'll talk with him through the process. Sham leads car, ute, van, truck and equipment finance at Frontline Financial: Asset Solutions. Not sure which you need? Send the form and we'll pass it to the right person.",
+    a: "Someone from the team at the business you contact, to understand what you need. Hassan Arif leads home loans, refinancing and investment loans at Frontline Financial Brokers, and you'll talk with him through the process. Sham leads car, ute, van, truck and equipment finance at Frontline Financial: Asset Solutions. They're separate businesses, and your enquiry goes only to the one you pick. Not sure which you need? Call us and we'll point you to the right one.",
   },
   {
     q: "Does the first conversation cost anything?",

@@ -31,6 +31,7 @@ const HIDDEN_ON = [
   "/self-employed-home-loans/assessment",
   "/privacy",
   "/credit-guide",
+  "/terms",
   "/eofy-2026",
 ];
 

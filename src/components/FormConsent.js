@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ENTITY } from "@/config/entities";
-import { consentParts } from "@/config/consent";
+import { consentParts, enquiryNote } from "@/config/consent";
 
 const CONSENT_ERROR = "You must agree to the Credit Guide and Privacy Consent to proceed.";
 
@@ -37,23 +37,32 @@ function ConsentCheckbox({ entity, checked, onChange, theme = "light" }) {
   );
 }
 
-/* The Privacy Policy of the business whose box is shown */
-function PolicyNote({ entity, theme }) {
+/* Where the enquiry goes (only to the business it's for, see /terms), then the Privacy Policy
+   of the business whose box is shown. A form showing both boxes passes `shared`. */
+function PolicyNote({ entity, theme, shared = false }) {
   const p = consentParts(entity);
   if (!p) return null;
   return (
-    <p className={`mt-2 pl-8 text-xs ${theme === "dark" ? "text-white/60" : "text-[#1C5472]/70"}`}>
-      Our{" "}
-      <Link
-        href={p.privacyPolicyPath}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="underline hover:no-underline"
-      >
-        Privacy Policy
-      </Link>{" "}
-      explains how we handle your details. We keep a record of when you tick this box.
-    </p>
+    <div className={`mt-2 space-y-1 pl-8 text-xs ${theme === "dark" ? "text-white/60" : "text-[#1C5472]/70"}`}>
+      <p>
+        {enquiryNote(shared ? ENTITY.SHARED : entity)}{" "}
+        <Link href="/terms" target="_blank" rel="noopener noreferrer" className="underline hover:no-underline">
+          Website terms
+        </Link>
+      </p>
+      <p>
+        Our{" "}
+        <Link
+          href={p.privacyPolicyPath}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:no-underline"
+        >
+          Privacy Policy
+        </Link>{" "}
+        explains how we handle your details. We keep a record of when you tick this box.
+      </p>
+    </div>
   );
 }
 
@@ -123,7 +132,7 @@ export default function FormConsent({
         <ConsentCheckbox entity={ENTITY.BROKERS} checked={brokersChecked} onChange={handleBrokersConsent} theme={theme} />
         <ConsentCheckbox entity={ENTITY.ASSET_SOLUTIONS} checked={assetChecked} onChange={handleAssetConsent} theme={theme} />
       </div>
-      <PolicyNote entity={assetChecked ? ENTITY.ASSET_SOLUTIONS : ENTITY.BROKERS} theme={theme} />
+      <PolicyNote entity={assetChecked ? ENTITY.ASSET_SOLUTIONS : ENTITY.BROKERS} theme={theme} shared />
       {showError && !sharedValue && (
         <p className="text-sm text-red-600" role="alert">
           {CONSENT_ERROR}

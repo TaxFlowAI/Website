@@ -3,8 +3,8 @@
    in the staff email (and the records inbox when CONTACT_EMAIL_RECORDS is set), the
    Ambition Cloud notes and the Broker Engine card.
    Relative imports only, so a script can load this file outside Next. */
-import { ENTITY } from "../../../config/entities.js";
-import { CONSENT_DOCS, consentParts, consentText } from "../../../config/consent.js";
+import { ENTITY, getEntityConfig } from "../../../config/entities.js";
+import { CONSENT_DOCS, TERMS_UPDATED, consentParts, consentText, otherEntity } from "../../../config/consent.js";
 
 const SITE_URL = "https://frontline.financial";
 
@@ -50,9 +50,13 @@ export function buildConsentRecord({ consent, routedEntity, headers, name, email
   const build = (process.env.VERCEL_GIT_COMMIT_SHA || "local").slice(0, 7);
   const sydney = now.toLocaleString("en-AU", { timeZone: "Australia/Sydney", dateStyle: "medium", timeStyle: "medium" });
   const text = consentText(routedEntity);
+  const ownName = getEntityConfig(routedEntity).brandName;
+  const otherName = getEntityConfig(otherEntity(routedEntity)).brandName;
 
   const data = {
     agreedTo: text,
+    enquiryFor: ownName,
+    termsUpdated: TERMS_UPDATED,
     creditGuide: `${SITE_URL}${parts.creditGuidePath}`,
     privacyConsent: `${SITE_URL}${parts.privacyConsentPath}`,
     documentsUpdated: docs.updated,
@@ -72,6 +76,7 @@ export function buildConsentRecord({ consent, routedEntity, headers, name, email
 <p style="margin:0;font-size:13px;line-height:1.6">
 ${escapeHtml(name)} (${escapeHtml(email)}) ticked: "${escapeHtml(text)}"<br/>
 Documents: ${link(data.creditGuide, parts.creditGuideLabel)} and ${link(data.privacyConsent, "Privacy Consent")} (web copies as at ${escapeHtml(docs.updated)}). ${link(data.privacyPolicy, "Privacy Policy")} (updated ${escapeHtml(docs.policyUpdated)}) linked beside the box.<br/>
+Told beside the box: this enquiry goes to ${escapeHtml(ownName)} only, and ${escapeHtml(otherName)} won't contact them unless they ask for its services (${link(`${SITE_URL}/terms`, "website terms")} as at ${escapeHtml(TERMS_UPDATED)}).<br/>
 Page: ${escapeHtml(SITE_URL + page)}<br/>
 Time: ${escapeHtml(sydney)} Sydney time (${escapeHtml(data.at)})<br/>
 IP address: ${escapeHtml(ip)}<br/>

@@ -8,7 +8,8 @@ Handles contact form submissions, emailed to staff through the [Resend](https://
 |----------|----------|-------------|
 | `RESEND_API_KEY` | Yes | Resend API key (`re_…`). Without it, development logs the enquiry and returns success; production returns an error so the visitor sees the phone number instead of a false "sent". |
 | `CONTACT_EMAIL_FROM` | No | Sender (default: `Frontline Financial Website <website@frontline.financial>`). Must be on a domain verified in Resend. |
-| `CONTACT_EMAIL_BROKERS`, `_ASSET_SOLUTIONS`, `_TAXFLOW` | No | One inbox per business line (defaults: hassan@, operations@, taxflowai@). Asset Solutions includes the vehicle finance and Dean landing pages. No CCs. |
+| `CONTACT_EMAIL_TAXFLOW` | No | TaxFlowAI's inbox (default: taxflowai@). |
+| (none) | | The two Frontline inboxes are fixed in `src/config/entities.js` (`enquiryEmail`), not env vars: Brokers → operations@, Asset Solutions → hello@ (incl. the vehicle finance and Dean landing pages). Each business gets only its own enquiries (Hassan, 4 Dec 2026). `CONTACT_EMAIL_BROKERS` and `CONTACT_EMAIL_ASSET_SOLUTIONS` are no longer read. No CCs. |
 | `CONTACT_EMAIL_DEFAULT` | No | Fallback for an enquiry that matches no business line (default: operations@). |
 | `ZAPIER_BROKERS_WEBHOOK_URL` | No | Zapier "Catch Hook" URL. Home-loan leads are posted here, and the Zap creates the Broker Engine card. Unset = no forward. Keep it server-only (never `NEXT_PUBLIC_`). |
 
@@ -34,7 +35,7 @@ After the email is sent, the lead is also forwarded:
 There are no published API docs. The format comes from Fintelligence's Gravity Forms plugin (`ambition-cloud-gf-add-on`): a form-encoded `POST https://frontlinefinancial.ambitioncloud.com.au/api/add-lead` with an `x-tenant-key` header. `POST /api` tests the key, and `/api/list-sources`, `/api/default-fields` and `/api/redirect-forms` list the IDs in use. Ambition's Inbound API Reports screen logs each request.
 
 - **Order:** the lead is added before the ops email, so the email can say whether it landed. A failure logs `[Contact API] Ambition Cloud add-lead failed: ...`, and the email asks staff to enter the lead by hand. The visitor still sees success.
-- **Privacy consent:** Ambition has no trigger for a new lead, so it can't send this itself. `redirect_form` asks add-lead for a link to the "Frontline Financial - Privacy Consent" form (`fast_track_link`), and `/api/contact` emails that link to the client from operations@ and returns it as `privacyLink`.
+- **Privacy consent:** Ambition has no trigger for a new lead, so it can't send this itself. `redirect_form` asks add-lead for a link to the "Frontline Financial - Privacy Consent" form (`fast_track_link`), and `/api/contact` emails that link to the client from hello@ and returns it as `privacyLink`.
 - **Optional body fields:** `amount`, `postcode`, `applicationType` (`consumer` or `commercial`) and `assetType` (`car`).
 
 ---

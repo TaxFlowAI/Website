@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { addAmbitionLead, privacyConsentEmail } from "./ambition-cloud";
 import { buildConsentRecord } from "./consent-record";
-import { ENTITY } from "@/config/entities";
+import { ENTITY, ENTITY_CONFIG } from "@/config/entities";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -55,11 +55,13 @@ function sourceHtml(attribution) {
   return `<p><strong>Source:</strong><br/>${lines.join("<br/>")}</p>${clickId}`;
 }
 
-// Each business line's leads go to one inbox:
-// Brokers → Hassan; Asset Solutions (incl. vehicle finance and Dean's page) → operations; TaxFlowAI → taxflowai.
+// Each business line's leads go to its own inbox, and only there (Hassan, 4 Dec 2026):
+// Brokers → operations@; Asset Solutions (incl. vehicle finance and Dean's page) → hello@; TaxFlowAI → taxflowai@.
+// The two Frontline inboxes come from entities.js, not env vars, so a stale Vercel setting
+// can't send one business's enquiries to the other.
 function getRecipient({ teamMember, consultationService, campaign }) {
-  const brokers = process.env.CONTACT_EMAIL_BROKERS || "hassan@frontline.financial";
-  const assetSolutions = process.env.CONTACT_EMAIL_ASSET_SOLUTIONS || "operations@frontline.financial";
+  const brokers = ENTITY_CONFIG[ENTITY.BROKERS].enquiryEmail;
+  const assetSolutions = ENTITY_CONFIG[ENTITY.ASSET_SOLUTIONS].enquiryEmail;
   const taxflow = process.env.CONTACT_EMAIL_TAXFLOW || "taxflowai@frontline.financial";
   if (consultationService === "brokers" || teamMember === "hassan") return brokers;
   if (consultationService === "asset-solutions" || teamMember === "sham" || campaign === "dean-landing") {
@@ -205,11 +207,11 @@ ${sourceHtml(attribution)}
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: "Frontline Financial: Asset Solutions <operations@frontline.financial>",
+          from: `Frontline Financial: Asset Solutions <${ENTITY_CONFIG[ENTITY.ASSET_SOLUTIONS].enquiryEmail}>`,
           to: [email.trim()],
           subject: privacy.subject,
           html: privacy.html,
-          reply_to: "operations@frontline.financial",
+          reply_to: ENTITY_CONFIG[ENTITY.ASSET_SOLUTIONS].enquiryEmail,
         }),
       });
       if (res.ok) return true;

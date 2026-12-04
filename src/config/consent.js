@@ -15,6 +15,27 @@ export const CONSENT_DOCS = {
   [ENTITY.ASSET_SOLUTIONS]: { creditGuideLabel: "Credit Guide & Quote", updated: "15 Nov 2026", policyUpdated: "15 Nov 2026" },
 };
 
+/* The website terms at /terms, linked under every tick box. Bump this when that page changes:
+   each lead's consent record names it. */
+export const TERMS_UPDATED = "4 Dec 2026";
+
+export function otherEntity(entity) {
+  if (entity === ENTITY.BROKERS) return ENTITY.ASSET_SOLUTIONS;
+  if (entity === ENTITY.ASSET_SOLUTIONS) return ENTITY.BROKERS;
+  return null;
+}
+
+/* The line under the tick box that says where the enquiry goes (see /terms). A form for one
+   business names it; a form showing both boxes says it goes to the one ticked. */
+export function enquiryNote(entity) {
+  const own = getEntityConfig(entity);
+  const other = getEntityConfig(otherEntity(entity));
+  if (!own || !other) {
+    return "Your enquiry goes only to the business you tick. The other is a separate business and won't contact you unless you ask for its services.";
+  }
+  return `Your enquiry goes to ${own.brandName} only. ${other.brandName} is a separate business and won't contact you unless you ask for its services.`;
+}
+
 /* The pieces of the tick-box sentence, for FormConsent to render with links. */
 export function consentParts(entity) {
   const config = getEntityConfig(entity);

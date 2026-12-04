@@ -31,7 +31,7 @@ const ASSET_SOLUTIONS_SCHEMA = {
   legalName: "Martyn Financial Pty Ltd t/a Frontline Financial: Asset Solutions",
   url: "https://frontline.financial/assetsolutions",
   telephone: "+61422959486",
-  email: "sham@frontline.financial",
+  email: "hello@frontline.financial",
   description:
     "Car loan broker in Parramatta: new and used cars, utes and vans from 30+ lenders. Winner — Vehicle & Equipment Finance, Fintelligence Broker Awards FY25.",
   address: {

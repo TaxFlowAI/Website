@@ -6,6 +6,10 @@ live, so push only with the user's OK.
 
 ## Two businesses, one repo
 - Frontline Financial (most routes): Brokers (home loans) and Asset Solutions (vehicle and equipment finance).
+  They are separate businesses, and each gets only its own enquiries (Hassan, 4 Dec 2026): Brokers at
+  operations@frontline.financial, Asset Solutions at hello@frontline.financial (`enquiryEmail` in `entities.js`, not env
+  vars). `/terms` says so, and so does the line under every consent tick box (`enquiryNote` in `src/config/consent.js`).
+  Never add copy that passes a lead to the other business: it's referred only if the person asks for that service.
 - TaxFlowAI (`/taxflow`, `src/components/taxflow/`): the accounting practice, a separate business (TAX7 T04 is the
   registered tax agent). Its pages have strict wording rules, with `src/app/taxflow/security/page.js` as the source for
   security claims. Don't add new claims, and keep Frontline tracking and offers off `/taxflow`.
@@ -50,7 +54,7 @@ live, so push only with the user's OK.
   `/apply/home-loan`, `/apply/car-loan`, `/apply/equipment-finance`, `/apply/personal-loan` and
   `/apply/working-capital` (`src/app/apply/[product]/`, noindex). The
   questions are in `src/data/finance-applications.js`, and `?start=<option id>` answers the first one, so ads can link
-  straight past it. Home loans go to Hassan and Broker Engine. The Asset Solutions forms go to operations and Ambition
+  straight past it. Home loans go to operations@ and Broker Engine. The Asset Solutions forms go to hello@ and Ambition
   Cloud, and the thank-you screen shows the privacy consent link that is also emailed to the client. Say "free
   assessment" for Asset Solutions, never "free": its Credit Guide & Quote can carry a fee. These
   answers travel by email, so don't add ID, licence or tax file numbers, date of birth or bank details.
@@ -76,7 +80,9 @@ live, so push only with the user's OK.
 - Pages about Hassan link to `/contact?team=hassan` (`team=sham` also works), which preselects him, so the enquiry
   reaches Broker Engine. Phone links and the credit guide's email address can't go through the form.
 - `/car-loan` (`src/app/car-loan/`, noindex) is a one-page car loan enquiry.
-- `/api/contact` emails the right inbox through Resend. Asset Solutions leads go straight to Ambition Cloud
+- `/api/contact` emails the business's own inbox through Resend (Brokers operations@, Asset Solutions hello@, from
+  `entities.js`; the old `CONTACT_EMAIL_BROKERS` and `CONTACT_EMAIL_ASSET_SOLUTIONS` env vars are no longer read). The
+  Asset Solutions privacy consent email to the client comes from hello@. Asset Solutions leads go straight to Ambition Cloud
   (`src/app/api/contact/ambition-cloud.js`, needs `AMBITION_CLOUD_API_KEY`). That returns a link to its Privacy Consent form,
   which the route emails to the client. This creates real leads, so don't test it with real keys without the user's OK.
   Brokers leads (`consultationService: "brokers"` or `teamMember: "hassan"`) go to the Zapier webhook in

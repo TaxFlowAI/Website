@@ -40,7 +40,7 @@ const BROKERS_SCHEMA = {
       url: "https://frontline.financial/brokers",
       image: "https://frontline.financial/images/frontline-8-parramatta-square.webp",
       telephone: "+61422959486",
-      email: "hassan@frontline.financial",
+      email: "operations@frontline.financial",
       description:
         "Mortgage broker in Parramatta: home loans, self-employed home loans, first home buyers, refinancing, investment, construction, SMSF and commercial loans. Authorised credit representative CRN 575968 of Australian Credit Licence 389087.",
       address: {

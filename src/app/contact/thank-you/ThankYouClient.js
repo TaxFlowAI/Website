@@ -6,6 +6,7 @@ import Link from "next/link";
 import LayoutNav from "@/components/LayoutNav";
 import LayoutFooter from "@/components/LayoutFooter";
 import HomeLoanBooking from "@/components/HomeLoanBooking";
+import { ENTITY, ENTITY_CONFIG } from "@/config/entities";
 
 function ThankYouContent() {
   const searchParams = useSearchParams();
@@ -15,6 +16,8 @@ const isBrokers = team === "brokers";
   const isHassan = team === "hassan";
   const isSham = team === "sham";
   const isConsultation = isBrokers || isAssetSolutions;
+  /* The inbox of the business they enquired with: each business only gets its own enquiries */
+  const inbox = ENTITY_CONFIG[isSham || isAssetSolutions ? ENTITY.ASSET_SOLUTIONS : ENTITY.BROKERS].enquiryEmail;
 
   /* Consultation thank-you: light green stripe + dark blue box (Brokers or Asset Solutions) */
   if (isConsultation) {
@@ -148,7 +151,7 @@ const isBrokers = team === "brokers";
         <div className="my-10 h-px w-full max-w-md bg-white/20" />
         <div className="flex flex-wrap justify-center gap-3">
           <a href="tel:+61422959486" className="rounded-md bg-[#0A1628] px-5 py-2 text-sm text-white">📞 +61 422 959 486</a>
-          <a href="mailto:operations@frontline.financial" className="rounded-md bg-[#0A1628] px-5 py-2 text-sm text-white">📧 operations@frontline.financial</a>
+          <a href={`mailto:${inbox}`} className="rounded-md bg-[#0A1628] px-5 py-2 text-sm text-white">📧 {inbox}</a>
           <span className="rounded-md bg-[#0A1628] px-5 py-2 text-sm text-white">📍 Parramatta NSW 2150</span>
         </div>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
