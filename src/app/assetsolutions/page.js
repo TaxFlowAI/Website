@@ -111,8 +111,8 @@ const ASSET_REVIEWS = [
     text: "The team at Frontline Financial are extraordinary at what they do. I dealt with Sham personally when trying to finance my new car. He quickly gave me options over multiple lenders that ensured I got the best possible deal.",
   },
   {
-    name: "Mikhail Alwajih",
-    text: "Sham was phenomenal to say the least. He got my loan approved in less than 24 hours. Absolute legend!",
+    name: "Sosefo Langi",
+    text: "I can't thank Frontline Financial enough for everything they've done to help me start my business. Sham helped me secure a loan for my vehicle, making the whole process smooth and stress-free. Huss has been a huge asset in getting my business up and running.",
   },
   {
     name: "Dan Goundar",
@@ -154,7 +154,7 @@ export default function AssetSolutionsPage() {
             <span className="h-5 w-px bg-[#39B2B2]" aria-hidden />
             <span className="text-white">30+ Lenders</span>
             <span className="h-5 w-px bg-[#39B2B2]" aria-hidden />
-            <span className="text-white">100+ 5-Star Reviews</span>
+            <span className="text-white">5.0 from 100+ Google Reviews</span>
           </div>
         </div>
       </section>
@@ -264,9 +264,9 @@ export default function AssetSolutionsPage() {
                 ))}
               </ul>
               <blockquote className="mt-10 border-l-4 border-[#39B2B2] bg-[#1C5472] py-4 pl-6 pr-6 italic text-white">
-                &quot;Sham was phenomenal to say the least. He got my loan approved in less than 24 hours. Absolute legend!&quot;
+                &quot;I had a great experience with Frontline Financial Group. They were fast, friendly, and incredibly helpful throughout the entire loan process. Sham made everything clear and easy to understand.&quot;
                 <footer className="mt-3 not-italic text-white/90">
-                  — Mikhail Alwajih <span className="text-[#FFD700]">★★★★★</span>
+                  — Amy France <span className="text-[#FFD700]">★★★★★</span>
                 </footer>
               </blockquote>
             </div>
@@ -353,21 +353,21 @@ export default function AssetSolutionsPage() {
 
       <WaveDivider fill="#39B2B2" />
 
-      {/* GOOGLE REVIEWS — 100+ five-star, real quotes from asset finance clients */}
+      {/* GOOGLE REVIEWS — 5.0 from 100+, real quotes from asset finance clients */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#39B2B2] via-[#2E9E9E] to-[#39B2B2] px-4 py-16 md:px-6 md:py-20 lg:px-8">
         <div className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full bg-[#00FCB8] opacity-[0.14] blur-[110px]" aria-hidden />
         <div className="relative z-10 mx-auto max-w-7xl">
           <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00FCB8] md:text-sm">
-                Rated five stars. Every. Single. Review.
+                5.0 on Google
               </p>
               <h2 className="mt-3 border-l-4 border-[#00FCB8] pl-4 text-3xl font-bold text-white md:text-4xl">
                 Parramatta&apos;s five-star asset finance broker
               </h2>
               <p className="mt-4 max-w-lg text-base text-white/85 md:text-lg">
-                Over one hundred Australians have reviewed us on Google — and every
-                single one gave us five stars.
+                Over one hundred Australians have reviewed us on Google. Our average
+                rating is 5.0.
               </p>
             </div>
             <div className="rounded-3xl border border-white/25 bg-white/10 px-10 py-8 text-center shadow-[0_20px_60px_-20px_rgba(10,22,40,0.5)] backdrop-blur-sm sq-glass">
@@ -382,7 +382,7 @@ export default function AssetSolutionsPage() {
                 100<span className="text-[#00FCB8]">+</span>
               </p>
               <p className="mt-1 text-xs font-bold uppercase tracking-[0.2em] text-white/85">
-                Five-star Google reviews
+                Google reviews
               </p>
               <a
                 href={GOOGLE_REVIEW_LINK}

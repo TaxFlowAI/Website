@@ -196,5 +196,5 @@ export const READY_LIST = [
 export const REVIEWS = [
   { name: "Amy F.", text: "I had a great experience with Frontline Financial Group. They were fast, friendly, and incredibly helpful throughout the entire loan process. Sham made everything clear and easy to understand." },
   { name: "Dan G.", text: "I would like to thank Frontline Financial Group for assisting me in securing my business loan within just a few days. The staff were incredibly nice, friendly, and professional throughout." },
-  { name: "Mikhail A.", text: "Sham was phenomenal to say the least. He got my loan approved in less than 24 hours. Absolute legend!" },
+  { name: "Sosefo L.", text: "I can't thank Frontline Financial enough for everything they've done to help me start my business. Sham helped me secure a loan for my vehicle, making the whole process smooth and stress-free. Huss has been a huge asset in getting my business up and running." },
 ];

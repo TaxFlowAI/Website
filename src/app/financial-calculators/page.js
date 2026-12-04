@@ -452,9 +452,10 @@ const PERSONAL_FAQS = [
 ];
 
 const GOOGLE_REVIEWS = [
-  { name: "Oliver Stewart", text: "Sham quickly gave me options over multiple lenders that ensured I got the best possible deal on my new car." },
-  { name: "Mikhail Alwajih", text: "Sham was phenomenal. He got my loan approved in less than 24 hours. Absolute legend!" },
-  { name: "Amy France", text: "Fast, friendly, and incredibly helpful throughout the entire loan process. Everything was clear and easy to understand." },
+  /* Real Google reviews, word for word (excerpts end at a full stop). */
+  { name: "Oliver Stewart", text: "He quickly gave me options over multiple lenders that ensured I got the best possible deal." },
+  { name: "Sosefo Langi", text: "Sham helped me secure a loan for my vehicle, making the whole process smooth and stress-free." },
+  { name: "Amy France", text: "They were fast, friendly, and incredibly helpful throughout the entire loan process. Sham made everything clear and easy to understand." },
 ];
 
 export default function FinancialCalculatorsPage() {
@@ -1003,7 +1004,7 @@ export default function FinancialCalculatorsPage() {
               <p className="text-xs font-bold uppercase tracking-widest text-[#00FCB8]">Why Frontline</p>
               <h2 className="mt-2 text-3xl font-bold text-white md:text-4xl">Numbers are a start. A broker gets it done.</h2>
               <p className="mx-auto mt-3 max-w-2xl text-white/80">
-                These tools give you the picture. Our award-winning brokers compare 30+ lenders, handle the paperwork and get you a real outcome — at no cost to you.
+                These tools give you the picture. Our brokers compare 30+ lenders and handle the paperwork for you.
               </p>
             </div>
             <div className="mt-10 grid gap-5 md:grid-cols-3">

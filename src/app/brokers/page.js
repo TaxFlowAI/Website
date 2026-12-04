@@ -80,7 +80,7 @@ export default function BrokersPage() {
             For every Australian.
           </p>
           <p className="mt-6 text-xl text-[#39B2B2]">
-            Independent mortgage brokers at Parramatta Square who search 30+ lenders to find the right loan for your situation — at no cost to you.
+            Mortgage brokers at Parramatta Square who search 30+ lenders to find the right loan for your situation — at no cost to you.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a href="/contact?team=hassan" className="inline-flex w-full items-center justify-center rounded-lg bg-[#00FCB8] px-8 py-4 text-lg font-bold text-[#1C5472] transition-all duration-200 hover:scale-105 hover:opacity-90 sm:w-auto sq-btn-aqua">
@@ -96,7 +96,7 @@ export default function BrokersPage() {
               <span className="h-5 w-px bg-[#39B2B2]" aria-hidden />
               <span className="text-white">No Cost to You</span>
               <span className="hidden h-5 w-px bg-[#39B2B2] sm:block" aria-hidden />
-              <span className="text-white">100+ 5-Star Reviews</span>
+              <span className="text-white">5.0 from 100+ Google Reviews</span>
             </div>
             <span className="hidden h-5 w-px bg-[#39B2B2] lg:block" aria-hidden />
             <a

@@ -30,11 +30,6 @@ const GOOGLE_REVIEWS = [
     text: "I had a great experience with Frontline Financial Group. They were fast, friendly, and incredibly helpful throughout the entire loan process. Sham made everything clear and easy to understand.",
   },
   {
-    name: "Mikhail Alwajih",
-    stars: 5,
-    text: "Sham was phenomenal to say the least. He got my loan approved in less than 24 hours. Absolute legend!",
-  },
-  {
     name: "Dan Goundar",
     stars: 5,
     text: "I would like to thank Frontline Financial Group for assisting me in securing my business loan within just a few days. The staff were incredibly nice, friendly, and professional throughout.",
@@ -324,7 +319,7 @@ export default function Home() {
 
       <WaveDivider fill="#39B2B2" />
 
-      {/* GOOGLE REVIEWS — 100+ five-star reviews: count-up stat + rotating carousel */}
+      {/* GOOGLE REVIEWS — 5.0 from 100+ reviews: count-up stat + rotating carousel */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#39B2B2] via-[#2E9E9E] to-[#39B2B2] px-4 py-16 md:px-6 md:py-24 lg:px-8">
         {/* glow + giant star watermark */}
         <div className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full bg-[#00FCB8] opacity-[0.14] blur-[110px]" aria-hidden />
@@ -338,14 +333,14 @@ export default function Home() {
           <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00FCB8] md:text-sm">
-                Rated five stars. Every. Single. Review.
+                5.0 on Google
               </p>
               <h2 className="mt-3 text-3xl font-bold text-white md:text-5xl">
                 Trusted by clients across Australia
               </h2>
               <p className="mt-4 max-w-lg text-base text-white/85 md:text-lg">
                 Over one hundred Australians have taken the time to leave us a review
-                on Google — and every single one gave us five stars.
+                on Google. Our average rating is 5.0.
               </p>
             </div>
             {/* the big number */}
@@ -362,9 +357,9 @@ export default function Home() {
                 <span className="text-[#00FCB8]">+</span>
               </p>
               <p className="mt-1 text-xs font-bold uppercase tracking-[0.2em] text-white/85 md:text-sm">
-                Five-star Google reviews
+                Google reviews
               </p>
-              <p className="mt-1 text-xs text-white/70">5.0 average · 100% five stars</p>
+              <p className="mt-1 text-xs text-white/70">5.0 average rating</p>
               <a
                 href={GOOGLE_REVIEW_LINK}
                 target="_blank"

@@ -22,7 +22,7 @@ export const metadata = {
   metadataBase: new URL("https://frontline.financial"),
   title: "Finance Broker Parramatta | Frontline Financial",
   description:
-    "Home loans and car loans from a Parramatta finance broker. We compare 30+ lenders for you. 100+ five-star Google reviews.",
+    "Home loans and car loans from a Parramatta finance broker. We compare 30+ lenders for you. 5.0 on Google from 100+ reviews.",
   /* The home page's link preview, and the default for pages with no openGraph of their own. siteName backs
      up WEBSITE_SCHEMA on the home page. /taxflow sets its own openGraph, which replaces this. */
   openGraph: {

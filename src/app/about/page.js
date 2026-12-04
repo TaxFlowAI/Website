@@ -61,7 +61,7 @@ export default function AboutPage() {
             <span className="h-5 w-px bg-[#39B2B2]" aria-hidden />
             <span className="text-white">Level 49, 8 Parramatta Square</span>
             <span className="h-5 w-px bg-[#39B2B2]" aria-hidden />
-            <span className="text-white">100+ 5-Star Reviews</span>
+            <span className="text-white">5.0 from 100+ Google Reviews</span>
           </div>
         </div>
       </section>
@@ -338,7 +338,7 @@ export default function AboutPage() {
                 Sham leads Frontline Financial Asset Solutions with a reputation for getting results others can&apos;t. With over 5 years in vehicle and equipment finance, he has settled more than $25 million in car, commercial, and fleet loans and helped hundreds of clients and businesses get funded. He works with 30+ lenders to find the finance that fits. His approach: understand the client&apos;s goals first, then find the right asset finance solution to get them there — with speed, care, and a track record that speaks for itself.
               </p>
               <p className="mt-4 text-sm italic text-gray-600">
-                <span className="text-[#00FCB8]">★★★★★</span> &quot;Sham was phenomenal to say the least. He got my loan approved in less than 24 hours. Absolute legend!&quot; — Mikhail A.
+                <span className="text-[#00FCB8]">★★★★★</span> &quot;They were fast, friendly, and incredibly helpful throughout the entire loan process. Sham made everything clear and easy to understand.&quot; — Amy F.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <a href="mailto:sham@frontline.financial" className="rounded-md border border-[#39B2B2] px-3 py-1.5 text-sm text-[#1C5472] transition hover:bg-[#39B2B2]/10">Email</a>

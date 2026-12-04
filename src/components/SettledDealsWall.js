@@ -18,7 +18,7 @@ const ROWS = [
 const STATS = [
   ["500+", "clients helped"],
   ["$25M+", "in car, commercial and fleet loans settled"],
-  ["100+", "five-star Google reviews"],
+  ["5.0", "on Google from 100+ reviews"],
 ];
 
 /* Seconds per post, so both rows drift at the same speed */

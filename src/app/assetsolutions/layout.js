@@ -7,12 +7,12 @@ export const metadata = {
   metadataBase: new URL("https://frontline.financial"),
   title: "Car Loans & Car Finance Parramatta | Frontline Financial",
   description:
-    "Award-winning car loan broker in Parramatta. We compare 30+ lenders for new and used cars, utes and vans. 100+ five-star Google reviews.",
+    "Award-winning car loan broker in Parramatta. We compare 30+ lenders for new and used cars, utes and vans. 5.0 on Google from 100+ reviews.",
   alternates: { canonical: "/assetsolutions" },
   openGraph: {
     title: "Car Loans & Car Finance Parramatta — Frontline Financial: Asset Solutions",
     description:
-      "Car loans from 30+ lenders. Free assessment, 100+ five-star Google reviews. Visit us at Level 49, 8 Parramatta Square.",
+      "Car loans from 30+ lenders. Free assessment, 5.0 on Google from 100+ reviews. Visit us at Level 49, 8 Parramatta Square.",
     url: "/assetsolutions",
     siteName: "Frontline Financial",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata = {
 };
 
 /* FinancialService schema: real credentials only — award (Fintelligence FY25),
-   100+ five-star Google reviews (shown on the page), office address and geo. */
+   5.0 on Google from 100+ reviews (shown on the page), office address and geo. */
 const ASSET_SOLUTIONS_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "FinancialService",
