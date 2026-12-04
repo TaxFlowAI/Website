@@ -5,8 +5,11 @@ import { ENTITY, ENTITY_CONFIG } from "@/config/entities";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const SEND_FAILED_MESSAGE =
-  "Something went wrong sending your message. Please try again, or call us on +61 422 959 486.";
+/* Asset Solutions enquirers get Sham's number, everyone else the main one */
+const sendFailedMessage = (isAssetSolutions) =>
+  `Something went wrong sending your message. Please try again, or call us on ${
+    ENTITY_CONFIG[isAssetSolutions ? ENTITY.ASSET_SOLUTIONS : ENTITY.BROKERS].enquiryPhone.display
+  }.`;
 
 function escapeHtml(value) {
   return String(value)
@@ -288,7 +291,7 @@ ${sourceHtml(attribution)}
     }
     // In production a missing key would silently drop the lead, so fail loudly instead.
     console.error("[Contact API] RESEND_API_KEY is not set; enquiry from", email.trim(), "was not emailed.");
-    return NextResponse.json({ success: false, error: SEND_FAILED_MESSAGE }, { status: 500 });
+    return NextResponse.json({ success: false, error: sendFailedMessage(isAssetSolutions) }, { status: 500 });
   }
 
   try {
@@ -316,6 +319,6 @@ ${sourceHtml(attribution)}
   } catch (err) {
     // Log the real Resend error server-side; never expose it to the visitor.
     console.error("[Contact API] Send failed:", err?.message || err);
-    return NextResponse.json({ success: false, error: SEND_FAILED_MESSAGE }, { status: 500 });
+    return NextResponse.json({ success: false, error: sendFailedMessage(isAssetSolutions) }, { status: 500 });
   }
 }

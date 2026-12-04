@@ -25,6 +25,8 @@ export const ENTITY_CONFIG = {
        Each business only gets its own enquiries (Hassan, 4 Dec 2026; see /terms). */
     brandName: "Frontline Financial Brokers",
     enquiryEmail: "operations@frontline.financial",
+    /* The number shown wherever someone enquires about this business */
+    enquiryPhone: { display: "+61 422 959 486", link: "tel:+61422959486" },
     address: "86b Orange Street, Greystanes, NSW, 2145",
     creditGuidePath: "/credit-guide",
     privacyConsentPath: "/privacy-consent",
@@ -49,6 +51,8 @@ export const ENTITY_CONFIG = {
     contactEmail: "sham@frontline.financial",
     brandName: "Frontline Financial: Asset Solutions",
     enquiryEmail: "hello@frontline.financial",
+    /* Sham's number, on every Asset Solutions enquiry spot (Hassan, 4 Dec 2026) */
+    enquiryPhone: { display: "0450 553 877", link: "tel:+61450553877" },
     address: "Level 49, 8 Parramatta Square, Parramatta NSW 2150",
     creditGuidePath: "/credit-guide-asset-solutions",
     privacyConsentPath: "/privacy-consent-asset-solutions",

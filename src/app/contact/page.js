@@ -7,11 +7,17 @@ import LayoutFooter from "@/components/LayoutFooter";
 import WaveDivider from "@/components/WaveDivider";
 import FormConsent, { CONSENT_ERROR } from "@/components/FormConsent";
 import { trackLead } from "@/components/MetaPixel";
-import { ENTITY } from "@/config/entities";
+import { ENTITY, ENTITY_CONFIG } from "@/config/entities";
 import { consentPayload } from "@/config/consent";
 import { HOURS, getOpenStatus } from "@/config/business-hours";
 import { OFFICE, GOOGLE } from "@/config/location";
 import { CONTACT_FAQ } from "@/data/contact-faq";
+
+/* The two businesses' own numbers and inboxes, for the Call us and Email us cards */
+const LINES = [
+  { label: "Home loans", ...ENTITY_CONFIG[ENTITY.BROKERS] },
+  { label: "Car, ute & equipment finance", ...ENTITY_CONFIG[ENTITY.ASSET_SOLUTIONS] },
+].map(({ label, enquiryPhone, enquiryEmail }) => ({ label, phone: enquiryPhone, email: enquiryEmail }));
 
 const SERVICES_HASSAN = [
   "Self-Employed Home Loan",
@@ -163,6 +169,8 @@ export default function ContactPage() {
   };
 
   const contactEntity = teamMember === "hassan" ? ENTITY.BROKERS : teamMember === "sham" ? ENTITY.ASSET_SOLUTIONS : ENTITY.SHARED;
+  /* Sham's number once Sham is picked, otherwise the main one */
+  const callPhone = ENTITY_CONFIG[teamMember === "sham" ? ENTITY.ASSET_SOLUTIONS : ENTITY.BROKERS].enquiryPhone;
 
   const handleSubmit = async (ev) => {
     ev.preventDefault();
@@ -194,7 +202,7 @@ export default function ContactPage() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setSubmitError(data.error || "Something went wrong. Please try again or call us on +61 422 959 486.");
+        setSubmitError(data.error || `Something went wrong. Please try again or call us on ${callPhone.display}.`);
         setSubmitting(false);
         return;
       }
@@ -202,7 +210,7 @@ export default function ContactPage() {
       trackLead();
       router.push(`/contact/thank-you?team=${teamParam}`);
     } catch {
-      setSubmitError("Something went wrong. Please try again or call us on +61 422 959 486.");
+      setSubmitError(`Something went wrong. Please try again or call us on ${callPhone.display}.`);
       setSubmitting(false);
     }
   };
@@ -225,29 +233,40 @@ export default function ContactPage() {
           </p>
 
           <div className="mt-10 grid divide-y divide-white/10 overflow-hidden rounded-2xl bg-[#0A1628] shadow-[0_18px_40px_-20px_rgba(0,0,0,0.6)] md:grid-cols-[1.15fr_1fr_1fr] md:divide-x md:divide-y-0">
-            <a href={OFFICE.phoneHref} className={`group flex gap-4 p-6 transition-colors hover:bg-white/[0.04] ${FOCUS}`}>
+            {/* Each business has its own number and inbox (Hassan, 4 Dec 2026) */}
+            <div className="flex gap-4 p-6">
               <Icon d={ICONS.phone} className="mt-1 h-6 w-6 shrink-0 text-[#00FCB8]" />
               <span>
                 <span className="block text-sm text-[#CFEAEA]">Call us</span>
-                <span className="mt-0.5 block text-2xl font-bold tabular-nums text-white group-hover:text-[#00FCB8]">
-                  {OFFICE.phone}
-                </span>
+                {LINES.map((line) => (
+                  <a key={line.label} href={line.phone.link} className={`group mt-2 block ${FOCUS}`}>
+                    <span className="block text-xs text-white/70">{line.label}</span>
+                    <span className="block text-xl font-bold tabular-nums text-white group-hover:text-[#00FCB8]">
+                      {line.phone.display}
+                    </span>
+                  </a>
+                ))}
                 <span className="mt-2 flex items-center gap-2 text-sm text-white" aria-live="polite">
                   {status && <StatusDot open={status.open} />}
                   {statusText}
                 </span>
               </span>
-            </a>
-            <a href={`mailto:${OFFICE.email}`} className={`group flex gap-4 p-6 transition-colors hover:bg-white/[0.04] ${FOCUS}`}>
+            </div>
+            <div className="flex gap-4 p-6">
               <Icon d={ICONS.email} className="mt-1 h-6 w-6 shrink-0 text-[#00FCB8]" />
               <span className="min-w-0">
                 <span className="block text-sm text-[#CFEAEA]">Email us</span>
-                <span className="mt-0.5 block break-words text-lg font-bold text-white group-hover:text-[#00FCB8]">
-                  {OFFICE.email}
-                </span>
+                {LINES.map((line) => (
+                  <a key={line.label} href={`mailto:${line.email}`} className={`group mt-2 block ${FOCUS}`}>
+                    <span className="block text-xs text-white/70">{line.label}</span>
+                    <span className="block break-words text-lg font-bold text-white group-hover:text-[#00FCB8]">
+                      {line.email}
+                    </span>
+                  </a>
+                ))}
                 <span className="mt-2 block text-sm text-white/85">We reply within one business day</span>
               </span>
-            </a>
+            </div>
             <a
               href={GOOGLE.directionsUrl}
               target="_blank"
@@ -326,6 +345,15 @@ export default function ContactPage() {
                     </button>
                   </div>
                   {errors.teamMember && <p className="mt-1 text-sm text-red-700">{errors.teamMember}</p>}
+                  {teamMember === "sham" && (
+                    <p className="mt-3 text-sm text-[#1C5472]/80">
+                      Rather call? Sham&apos;s team is on{" "}
+                      <a href={callPhone.link} className={`font-bold text-[#1C5472] underline decoration-[#00FCB8] decoration-2 underline-offset-4 ${FOCUS}`}>
+                        {callPhone.display}
+                      </a>
+                      .
+                    </p>
+                  )}
                 </fieldset>
 
                 {/* Name row */}
@@ -691,11 +719,15 @@ export default function ContactPage() {
             ))}
           </div>
           <p className="mt-8 text-[#1C5472]">
-            Still have a question?{" "}
-            <a href={OFFICE.phoneHref} className={`font-bold text-[#1C5472] underline decoration-[#00FCB8] decoration-2 underline-offset-4 ${FOCUS}`}>
-              Call {OFFICE.phone}
-            </a>
-            , {HOURS.label}.
+            Still have a question? Call{" "}
+            <a href={LINES[0].phone.link} className={`font-bold text-[#1C5472] underline decoration-[#00FCB8] decoration-2 underline-offset-4 ${FOCUS}`}>
+              {LINES[0].phone.display}
+            </a>{" "}
+            for home loans or{" "}
+            <a href={LINES[1].phone.link} className={`font-bold text-[#1C5472] underline decoration-[#00FCB8] decoration-2 underline-offset-4 ${FOCUS}`}>
+              {LINES[1].phone.display}
+            </a>{" "}
+            for car, ute and equipment finance, {HOURS.label}.
           </p>
         </div>
       </section>

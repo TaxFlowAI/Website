@@ -2,17 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ENTITY, ENTITY_CONFIG, getEntityForRoute } from "@/config/entities";
 
 const PHONE_MAIN = "+61 422 959 486";
 const PHONE_MAIN_LINK = "tel:+61422959486";
 const PHONE_TAXFLOW = "0406 909 862";
 const PHONE_TAXFLOW_LINK = "tel:+61406909862";
+const PHONE_ASSET = ENTITY_CONFIG[ENTITY.ASSET_SOLUTIONS].enquiryPhone;
 
 export default function BrandSwitcherBar() {
   const pathname = usePathname();
   const isTaxFlow = pathname?.startsWith("/taxflow");
-  const phone = isTaxFlow ? PHONE_TAXFLOW : PHONE_MAIN;
-  const phoneLink = isTaxFlow ? PHONE_TAXFLOW_LINK : PHONE_MAIN_LINK;
+  /* Asset Solutions pages show Sham's number (Hassan, 4 Dec 2026). /dean is Dean's own
+     page with his own number, so it keeps the main one up here. */
+  const isAsset =
+    !isTaxFlow && !pathname?.startsWith("/dean") && getEntityForRoute(pathname) === ENTITY.ASSET_SOLUTIONS;
+  const phone = isTaxFlow ? PHONE_TAXFLOW : isAsset ? PHONE_ASSET.display : PHONE_MAIN;
+  const phoneLink = isTaxFlow ? PHONE_TAXFLOW_LINK : isAsset ? PHONE_ASSET.link : PHONE_MAIN_LINK;
 
   return (
     <div className="bg-[#0A1628] px-4 py-1 md:px-6 lg:px-8">

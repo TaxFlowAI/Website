@@ -7,7 +7,7 @@ import OpenStatus from "@/components/OpenStatus";
 import { trackMeta } from "@/components/MetaPixel";
 import HomeLoanBooking from "@/components/HomeLoanBooking";
 import useAdAttribution from "@/components/useAdAttribution";
-import { getApplication, TEAM_PHONE } from "@/data/finance-applications";
+import { appPhone, getApplication } from "@/data/finance-applications";
 import { HOURS } from "@/config/business-hours";
 import { consentPayload } from "@/config/consent";
 
@@ -94,6 +94,8 @@ function SummaryRows({ rows, onEdit, tone = "light" }) {
 
 export default function ApplicationForm({ slug }) {
   const app = getApplication(slug);
+  /* Sham's number on the Asset Solutions forms, the main one on home loans */
+  const teamPhone = appPhone(app);
   const draftKey = `ff-apply-${slug}`;
 
   const [ready, setReady] = useState(false);
@@ -345,7 +347,7 @@ export default function ApplicationForm({ slug }) {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success === false) {
-        setSubmitError(data.error || `Something went wrong. Please try again or call us on ${TEAM_PHONE.display}.`);
+        setSubmitError(data.error || `Something went wrong. Please try again or call us on ${teamPhone.display}.`);
         setSubmitting(false);
         return;
       }
@@ -356,7 +358,7 @@ export default function ApplicationForm({ slug }) {
       if (data.privacyLink) setPrivacy({ link: data.privacyLink, emailed: data.privacyEmailed });
       setSubmitted(true);
     } catch {
-      setSubmitError(`Something went wrong. Please try again or call us on ${TEAM_PHONE.display}.`);
+      setSubmitError(`Something went wrong. Please try again or call us on ${teamPhone.display}.`);
       setSubmitting(false);
     }
   };
@@ -522,7 +524,7 @@ export default function ApplicationForm({ slug }) {
               </div>
               <p className="mt-5 text-sm text-[#1C5472]/80">
                 In a hurry? Call us on{" "}
-                <a href={TEAM_PHONE.link} className="font-bold text-[#1C5472] underline underline-offset-2 hover:no-underline">{TEAM_PHONE.display}</a>.
+                <a href={teamPhone.link} className="font-bold text-[#1C5472] underline underline-offset-2 hover:no-underline">{teamPhone.display}</a>.
               </p>
             </div>
           ) : !ready ? (
@@ -782,7 +784,7 @@ export default function ApplicationForm({ slug }) {
         <div className="relative mt-5 space-y-2 text-center">
           <p className="text-sm text-white">
             Rather talk it through? Call us on{" "}
-            <a href={TEAM_PHONE.link} className="font-bold text-[#00FCB8] underline underline-offset-2 hover:no-underline">{TEAM_PHONE.display}</a>
+            <a href={teamPhone.link} className="font-bold text-[#00FCB8] underline underline-offset-2 hover:no-underline">{teamPhone.display}</a>
           </p>
           <p className="text-sm text-white/85"><OpenStatus /></p>
           <div className="space-y-2 lg:hidden">

@@ -24,6 +24,14 @@ function Section({ title, children, className = "mt-12" }) {
 const linkClass = "text-[#00FCB8] hover:underline";
 const strong = "font-semibold text-white";
 
+function Phone({ p }) {
+  return (
+    <a href={p.link} className={linkClass}>
+      {p.display}
+    </a>
+  );
+}
+
 function Mail({ address }) {
   return (
     <a href={`mailto:${address}`} className={linkClass}>
@@ -54,7 +62,7 @@ export default function TermsPage() {
               ABN 39 693 731 396.
             </p>
             <p className="mt-2">
-              Enquiries: <Mail address={BROKERS.enquiryEmail} />. Documents:{" "}
+              Enquiries: <Phone p={BROKERS.enquiryPhone} />, <Mail address={BROKERS.enquiryEmail} />. Documents:{" "}
               <Link href={BROKERS.creditGuidePath} className={linkClass}>Credit Guide</Link>,{" "}
               <Link href={BROKERS.privacyConsentPath} className={linkClass}>Privacy Consent</Link>,{" "}
               <Link href={BROKERS.privacyPolicyPath} className={linkClass}>Privacy Policy</Link>.
@@ -68,7 +76,7 @@ export default function TermsPage() {
               of Australian Credit Licence 511803. ABN {ASSET.abn}.
             </p>
             <p className="mt-2">
-              Enquiries: <Mail address={ASSET.enquiryEmail} />. Documents:{" "}
+              Enquiries: <Phone p={ASSET.enquiryPhone} />, <Mail address={ASSET.enquiryEmail} />. Documents:{" "}
               <Link href={ASSET.creditGuidePath} className={linkClass}>Credit Guide &amp; Quote</Link>,{" "}
               <Link href={ASSET.privacyConsentPath} className={linkClass}>Privacy Consent</Link>,{" "}
               <Link href={ASSET.privacyPolicyPath} className={linkClass}>Privacy Policy</Link>.
@@ -124,10 +132,9 @@ export default function TermsPage() {
         <Section title="Changes and contact">
           <p>We update these terms when things change. The date at the top shows the current version.</p>
           <p>
-            Home loans: <Mail address={BROKERS.enquiryEmail} />. Vehicle, equipment, personal and business finance:{" "}
-            <Mail address={ASSET.enquiryEmail} />. Phone{" "}
-            <a href="tel:+61422959486" className={linkClass}>+61 422 959 486</a>, or by post to Level 49, 8 Parramatta
-            Square, Parramatta NSW 2150.
+            Home loans: <Phone p={BROKERS.enquiryPhone} /> or <Mail address={BROKERS.enquiryEmail} />. Vehicle, equipment,
+            personal and business finance: <Phone p={ASSET.enquiryPhone} /> or <Mail address={ASSET.enquiryEmail} />. By
+            post: Level 49, 8 Parramatta Square, Parramatta NSW 2150.
           </p>
         </Section>
 

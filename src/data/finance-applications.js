@@ -1,4 +1,4 @@
-import { ENTITY } from "@/config/entities";
+import { ENTITY, ENTITY_CONFIG } from "@/config/entities";
 
 /* The finance applications behind the home page selector and /apply/<slug>.
    Each one is a list of steps. A step's `label` is the short name used in the
@@ -19,7 +19,13 @@ import { ENTITY } from "@/config/entities";
    first call. Hassan stays involved, and home loan clients talk with him through
    the process. */
 
+/* The main number, for places not tied to one business (the selector's "Not sure" row) */
 export const TEAM_PHONE = { display: "+61 422 959 486", link: "tel:+61422959486" };
+
+/* The number for one application: Sham's for Asset Solutions, the main one for home loans */
+export function appPhone(app) {
+  return ENTITY_CONFIG[app?.entity]?.enquiryPhone || TEAM_PHONE;
+}
 
 const BROKERS = {
   hassan: {

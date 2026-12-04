@@ -182,7 +182,7 @@ export default function VehicleFinanceLanding() {
       <ReviewsAndOffice />
 
       <div className="bg-[#1C5472]"><WaveDivider fill="#00FCB8" /></div>
-      <FinalPush ctaLabel="Back to your assessment" />
+      <FinalPush ctaLabel="Back to your assessment" phone={PHONE} />
 
       <div className="bg-[#00FCB8]"><WaveDivider fill="#1C5472" /></div>
       <section className="bg-[#1C5472] px-4 pt-4 md:px-6 lg:px-8">

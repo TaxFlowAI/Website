@@ -2,7 +2,7 @@ import CreditProposalShowcase from "@/components/CreditProposalShowcase";
 import FreeCreditReportOffer from "@/components/FreeCreditReportOffer";
 import SettledDeals from "@/components/SettledDeals";
 import WaveDivider from "@/components/WaveDivider";
-import { TEAM_PHONE } from "@/data/finance-applications";
+import { TEAM_PHONE, appPhone } from "@/data/finance-applications";
 
 /* The sales pitch under each application form, in the order a nervous borrower
    asks: what happens next, would you take my deal, what's in it for me, who am I
@@ -217,7 +217,8 @@ export function AwardAndBroker({ app }) {
   );
 }
 
-export function FinalPush({ ctaLabel = "Back to your application" }) {
+/* `phone`: the business's own number (Sham's on Asset Solutions pages) */
+export function FinalPush({ ctaLabel = "Back to your application", phone = TEAM_PHONE }) {
   return (
     <section className="cta-stripe-pattern relative bg-[#00FCB8] px-4 py-12 md:px-6 md:py-16 lg:px-8">
       <div className="relative z-10 mx-auto max-w-3xl text-center">
@@ -227,8 +228,8 @@ export function FinalPush({ ctaLabel = "Back to your application" }) {
           <a href="#application" className="inline-flex w-full items-center justify-center rounded-lg bg-[#1C5472] px-6 py-3 font-bold text-white transition-all duration-200 hover:scale-105 hover:opacity-90 sm:w-auto sq-btn-blue">
             {ctaLabel}
           </a>
-          <a href={TEAM_PHONE.link} className="inline-flex w-full items-center justify-center rounded-lg border-2 border-[#1C5472] px-6 py-3 font-bold text-[#1C5472] transition-colors hover:bg-[#1C5472]/10 sm:w-auto">
-            Call us: {TEAM_PHONE.display}
+          <a href={phone.link} className="inline-flex w-full items-center justify-center rounded-lg border-2 border-[#1C5472] px-6 py-3 font-bold text-[#1C5472] transition-colors hover:bg-[#1C5472]/10 sm:w-auto">
+            Call us: {phone.display}
           </a>
         </div>
       </div>
@@ -272,7 +273,7 @@ export default function ApplicationDetails({ app }) {
       <Compare rows={isHomeLoan ? [...COMPARE, HOME_LOAN_COMPARE] : COMPARE} />
       <AwardAndBroker app={app} />
       <WaveDivider fill="#00FCB8" />
-      <FinalPush />
+      <FinalPush phone={appPhone(app)} />
     </>
   );
 }

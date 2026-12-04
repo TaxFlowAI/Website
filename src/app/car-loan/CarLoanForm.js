@@ -7,8 +7,8 @@ import { consentPayload } from "@/config/consent";
 import { trackMeta } from "@/components/MetaPixel";
 import useAdAttribution from "@/components/useAdAttribution";
 
-const PHONE = "+61 422 959 486";
-const PHONE_LINK = "tel:+61422959486";
+const PHONE = "0450 553 877";
+const PHONE_LINK = "tel:+61450553877";
 
 /* `type` is Ambition Cloud's application type: see /api/contact/ambition-cloud.js. */
 const USES = [

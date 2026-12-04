@@ -6,6 +6,8 @@ import { ENTITY, ENTITY_CONFIG } from "@/config/entities";
 
 const BROKERS_EMAIL = ENTITY_CONFIG[ENTITY.BROKERS].enquiryEmail;
 const ASSET_EMAIL = ENTITY_CONFIG[ENTITY.ASSET_SOLUTIONS].enquiryEmail;
+const BROKERS_PHONE = ENTITY_CONFIG[ENTITY.BROKERS].enquiryPhone;
+const ASSET_PHONE = ENTITY_CONFIG[ENTITY.ASSET_SOLUTIONS].enquiryPhone;
 
 export default function LayoutFooter() {
   return (
@@ -52,13 +54,14 @@ export default function LayoutFooter() {
           <div>
             <h4 className="text-sm font-bold uppercase tracking-wider text-white">Contact Us</h4>
             <ul className="mt-4 space-y-3 text-sm text-white/80">
-              <li><a href="tel:+61422959486" className="transition-colors hover:text-[#00FCB8]">+61 422 959 486</a></li>
               <li>
                 <span className="block text-white/60">Home loans</span>
+                <a href={BROKERS_PHONE.link} className="block transition-colors hover:text-[#00FCB8]">{BROKERS_PHONE.display}</a>
                 <a href={`mailto:${BROKERS_EMAIL}`} className="transition-colors hover:text-[#00FCB8]">{BROKERS_EMAIL}</a>
               </li>
               <li>
                 <span className="block text-white/60">Vehicle, equipment &amp; personal finance</span>
+                <a href={ASSET_PHONE.link} className="block transition-colors hover:text-[#00FCB8]">{ASSET_PHONE.display}</a>
                 <a href={`mailto:${ASSET_EMAIL}`} className="transition-colors hover:text-[#00FCB8]">{ASSET_EMAIL}</a>
               </li>
               <li>Level 49, 8 Parramatta Square, Parramatta NSW 2150</li>

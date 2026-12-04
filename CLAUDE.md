@@ -10,6 +10,10 @@ live, so push only with the user's OK.
   operations@frontline.financial, Asset Solutions at hello@frontline.financial (`enquiryEmail` in `entities.js`, not env
   vars). `/terms` says so, and so does the line under every consent tick box (`enquiryNote` in `src/config/consent.js`).
   Never add copy that passes a lead to the other business: it's referred only if the person asks for that service.
+  Phones (Hassan, 4 Dec 2026): every Asset Solutions enquiry spot shows Sham's number, 0450 553 877 (`enquiryPhone`
+  in `entities.js`; `appPhone(app)` on the /apply forms; the top bar on Asset Solutions routes). Home loans and shared
+  spots keep +61 422 959 486, which is also the Google Business Profile number (`OFFICE` in `location.js`, schema).
+  `/dean` keeps Dean's own number.
 - TaxFlowAI (`/taxflow`, `src/components/taxflow/`): the accounting practice, a separate business (TAX7 T04 is the
   registered tax agent). Its pages have strict wording rules, with `src/app/taxflow/security/page.js` as the source for
   security claims. Don't add new claims, and keep Frontline tracking and offers off `/taxflow`.

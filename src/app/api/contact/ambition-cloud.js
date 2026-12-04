@@ -86,7 +86,7 @@ export function privacyConsentEmail({ firstName, link }) {
         <a href="${link}" style="display:inline-block;padding:14px 28px;border-radius:8px;background:#00FCB8;color:#0A1628;font-size:16px;font-weight:bold;text-decoration:none">Sign your privacy consent</a>
       </p>
       <p style="${paragraph}">This link works for 24 hours. No rush if you'd rather talk first: we can go through it with you on the call and send you a new link.</p>
-      <p style="${paragraph}">Any questions, reply to this email or call +61 422 959 486.</p>
+      <p style="${paragraph}">Any questions, reply to this email or call Sham on 0450 553 877.</p>
       <p style="${paragraph}">Operations Team<br />Frontline Financial: Asset Solutions</p>
       <hr style="border:0;border-top:1px solid #e3e8e4;margin:24px 0" />
       <p style="${small}">You can read the consent first at <a href="${SITE_URL}/privacy-consent-asset-solutions" style="color:#1C5472">frontline.financial/privacy-consent-asset-solutions</a>.</p>

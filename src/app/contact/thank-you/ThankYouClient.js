@@ -16,8 +16,10 @@ const isBrokers = team === "brokers";
   const isHassan = team === "hassan";
   const isSham = team === "sham";
   const isConsultation = isBrokers || isAssetSolutions;
-  /* The inbox of the business they enquired with: each business only gets its own enquiries */
-  const inbox = ENTITY_CONFIG[isSham || isAssetSolutions ? ENTITY.ASSET_SOLUTIONS : ENTITY.BROKERS].enquiryEmail;
+  /* The inbox and number of the business they enquired with: each business only gets its own enquiries */
+  const business = ENTITY_CONFIG[isSham || isAssetSolutions ? ENTITY.ASSET_SOLUTIONS : ENTITY.BROKERS];
+  const inbox = business.enquiryEmail;
+  const phone = business.enquiryPhone;
 
   /* Consultation thank-you: light green stripe + dark blue box (Brokers or Asset Solutions) */
   if (isConsultation) {
@@ -150,7 +152,7 @@ const isBrokers = team === "brokers";
         )}
         <div className="my-10 h-px w-full max-w-md bg-white/20" />
         <div className="flex flex-wrap justify-center gap-3">
-          <a href="tel:+61422959486" className="rounded-md bg-[#0A1628] px-5 py-2 text-sm text-white">📞 +61 422 959 486</a>
+          <a href={phone.link} className="rounded-md bg-[#0A1628] px-5 py-2 text-sm text-white">📞 {phone.display}</a>
           <a href={`mailto:${inbox}`} className="rounded-md bg-[#0A1628] px-5 py-2 text-sm text-white">📧 {inbox}</a>
           <span className="rounded-md bg-[#0A1628] px-5 py-2 text-sm text-white">📍 Parramatta NSW 2150</span>
         </div>
