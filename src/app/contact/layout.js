@@ -5,7 +5,7 @@ import { CONTACT_FAQ } from "@/data/contact-faq";
 export const metadata = {
   title: "Contact Frontline Financial | Parramatta Square",
   description:
-    "Visit us at Level 49, 8 Parramatta Square, call +61 422 959 486 (Monday to Friday, 10:30am to 8pm) or send a message. Meet in person or by phone or video. We reply within one business day.",
+    "Visit us at Level 49, 8 Parramatta Square. Call +61 422 959 486 for home loans or 0450 553 877 for car, equipment and personal finance (Monday to Friday, 10:30am to 8pm), or send a message. We reply within one business day.",
   alternates: { canonical: "/contact" },
 };
 

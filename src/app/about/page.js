@@ -5,6 +5,7 @@ import LayoutNav from "@/components/LayoutNav";
 import LayoutFooter from "@/components/LayoutFooter";
 import WaveDivider from "@/components/WaveDivider";
 import { SHOW_TAX_SERVICES } from "@/data/taxflow-flags";
+import { PHONE_LINES } from "@/config/entities";
 
 const VALUES = [
   { title: "People Over Profits", icon: "heart", desc: "We measure success by the goals our clients achieve — not by how many deals we close or how much commission we earn." },
@@ -229,7 +230,11 @@ export default function AboutPage() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <span className="inline-flex items-center gap-2 rounded-md border border-[#00FCB8] px-4 py-2 text-sm text-white">📍 Level 49, 8 Parramatta Square, Parramatta 2150</span>
-              <a href="tel:+61422959486" className="inline-flex items-center gap-2 rounded-md border border-[#00FCB8] px-4 py-2 text-sm text-white transition-colors hover:bg-[#00FCB8]/10">📞 +61 422 959 486</a>
+              {PHONE_LINES.map((line) => (
+                <a key={line.entity} href={line.link} className="inline-flex items-center gap-2 rounded-md border border-[#00FCB8] px-4 py-2 text-sm text-white transition-colors hover:bg-[#00FCB8]/10">
+                  📞 <span className="text-white/70">{line.label}:</span> {line.display}
+                </a>
+              ))}
             </div>
             <Link href="/contact" className="mt-6 inline-block rounded-lg bg-[#00FCB8] px-6 py-3 font-bold text-[#1C5472] transition-all duration-200 hover:scale-105 sq-btn-aqua">
               Book a Free Consultation
@@ -425,10 +430,19 @@ export default function AboutPage() {
             <Link href="/brokers" className="inline-flex w-full items-center justify-center rounded-lg border-2 border-[#1C5472] bg-transparent px-8 py-4 font-bold text-[#1C5472] transition-all duration-200 hover:scale-105 hover:bg-[#1C5472]/10 sm:w-auto">
               Our Services
             </Link>
-            <a href="tel:+61422959486" className="inline-flex w-full items-center justify-center rounded-lg border-2 border-[#1C5472] bg-transparent px-8 py-4 font-bold text-[#1C5472] transition-all duration-200 hover:scale-105 hover:bg-[#1C5472]/10 sm:w-auto">
-              Call Us: +61 422 959 486
-            </a>
           </div>
+          <p className="mt-6 text-[#1C5472]">
+            Prefer to call?{" "}
+            {PHONE_LINES.map((line, i) => (
+              <span key={line.entity} className="inline-block">
+                {i > 0 && <span className="mx-2 text-[#1C5472]/40">·</span>}
+                {line.label}:{" "}
+                <a href={line.link} className="font-bold underline decoration-[#00FCB8] decoration-2 underline-offset-4">
+                  {line.display}
+                </a>
+              </span>
+            ))}
+          </p>
         </div>
       </section>
 

@@ -5,7 +5,8 @@ import Link from "next/link";
 import OpenStatus from "@/components/OpenStatus";
 import { trackMeta } from "@/components/MetaPixel";
 import useAdAttribution from "@/components/useAdAttribution";
-import { APPLICATION_LIST, TEAM_PHONE } from "@/data/finance-applications";
+import { APPLICATION_LIST } from "@/data/finance-applications";
+import { PHONE_LINES } from "@/config/entities";
 
 const ICON_CLASS = "h-6 w-6";
 
@@ -153,13 +154,16 @@ export default function FinanceSelector({ headingLevel: Heading = "h2" }) {
             </ul>
           ) : (
             <ul className="mt-2.5 grid gap-2">
-              <li {...rowProps(0)}>
-                <a href={TEAM_PHONE.link} onClick={onSelectorClick} className={ROW_CLASS}>
-                  Call us
-                  <span className="shrink-0 text-sm font-medium tabular-nums">{TEAM_PHONE.display}</span>
-                </a>
-              </li>
-              <li {...rowProps(1)}>
+              {/* Both businesses' numbers, labelled (Hassan, 4 Dec 2026) */}
+              {PHONE_LINES.map((line, i) => (
+                <li key={line.entity} {...rowProps(i)}>
+                  <a href={line.link} onClick={onSelectorClick} className={ROW_CLASS}>
+                    Call: {line.label}
+                    <span className="shrink-0 text-sm font-medium tabular-nums">{line.display}</span>
+                  </a>
+                </li>
+              ))}
+              <li {...rowProps(PHONE_LINES.length)}>
                 <Link href="/contact" onClick={onSelectorClick} className={ROW_CLASS}>
                   Send us a message
                   <Arrow />

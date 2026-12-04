@@ -11,9 +11,10 @@ live, so push only with the user's OK.
   vars). `/terms` says so, and so does the line under every consent tick box (`enquiryNote` in `src/config/consent.js`).
   Never add copy that passes a lead to the other business: it's referred only if the person asks for that service.
   Phones (Hassan, 4 Dec 2026): every Asset Solutions enquiry spot shows Sham's number, 0450 553 877 (`enquiryPhone`
-  in `entities.js`; `appPhone(app)` on the /apply forms; the top bar on Asset Solutions routes). Home loans and shared
-  spots keep +61 422 959 486, which is also the Google Business Profile number (`OFFICE` in `location.js`, schema).
-  `/dean` keeps Dean's own number.
+  in `entities.js`; `appPhone(app)` on the /apply forms). Home-loan pages show +61 422 959 486 only. Shared pages
+  (home, contact, about, terms, calculators, footer, the top bar off home-loan and Asset Solutions routes) show both
+  side by side, each labelled, from `PHONE_LINES`. +61 422 959 486 stays the Google Business Profile number, so the
+  hidden schema keeps it (`OFFICE` in `location.js`). `/dean` keeps Dean's own number in its body.
 - TaxFlowAI (`/taxflow`, `src/components/taxflow/`): the accounting practice, a separate business (TAX7 T04 is the
   registered tax agent). Its pages have strict wording rules, with `src/app/taxflow/security/page.js` as the source for
   security claims. Don't add new claims, and keep Frontline tracking and offers off `/taxflow`.

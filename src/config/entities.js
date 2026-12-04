@@ -67,6 +67,19 @@ export const ENTITY_CONFIG = {
   },
 };
 
+/* Shared pages show both numbers side by side, each labelled (Hassan, 4 Dec 2026). Home-loan
+   pages show only the Brokers number and Asset Solutions pages only Sham's. `short` fits the
+   top bar; `label` is for everywhere else. */
+export const PHONE_LINES = [
+  { entity: ENTITY.BROKERS, short: "Home loans", label: "Home loans", ...ENTITY_CONFIG[ENTITY.BROKERS].enquiryPhone },
+  {
+    entity: ENTITY.ASSET_SOLUTIONS,
+    short: "Car & equipment",
+    label: "Car, equipment & personal finance",
+    ...ENTITY_CONFIG[ENTITY.ASSET_SOLUTIONS].enquiryPhone,
+  },
+];
+
 export const ROUTE_ENTITY_MAP = {
   // ---- BROKERS pages ----
   "/brokers": ENTITY.BROKERS,

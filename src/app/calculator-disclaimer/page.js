@@ -2,6 +2,7 @@ import Link from "next/link";
 import LayoutNav from "@/components/LayoutNav";
 import LayoutFooter from "@/components/LayoutFooter";
 import WaveDivider from "@/components/WaveDivider";
+import { PHONE_LINES } from "@/config/entities";
 
 export default function CalculatorDisclaimerPage() {
   return (
@@ -93,7 +94,11 @@ export default function CalculatorDisclaimerPage() {
             <h2 className="border-l-4 border-[#00FCB8] pl-4 text-2xl font-bold text-[#1C5472]">Contact</h2>
             <p className="mt-4 text-sm">For personalised advice based on your specific circumstances:</p>
             <ul className="mt-2 space-y-1 text-sm">
-              <li>Phone: <a href="tel:+61422959486" className="font-medium text-[#00FCB8] hover:underline">+61 422 959 486</a></li>
+              {PHONE_LINES.map((line) => (
+                <li key={line.entity}>
+                  {line.label}: <a href={line.link} className="font-medium text-[#00FCB8] hover:underline">{line.display}</a>
+                </li>
+              ))}
               <li>Address: Level 49, 8 Parramatta Square, Parramatta NSW 2150</li>
               <li>Hassan Arif — Director, Accredited Member (FBAA), Finance Broker</li>
             </ul>
