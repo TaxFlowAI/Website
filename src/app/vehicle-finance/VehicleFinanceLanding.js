@@ -67,9 +67,9 @@ function Hero() {
           <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[13px] font-medium text-white sm:text-sm lg:mt-5 lg:justify-start">
             <li className="flex items-center gap-1.5">
               <Stars className="h-3.5 w-3.5" />
-              5.0 on Google from 100+ reviews
+              5.0 on Google from 100+ reviews (home &amp; car finance combined)
             </li>
-            <li>Winner, Fintelligence Broker Awards FY25</li>
+            <li>Winner, Vehicle &amp; Equipment Finance, Fintelligence Broker Awards FY25 (our credit licensee)</li>
           </ul>
           <ul className="mt-6 hidden max-w-md space-y-2.5 text-[15px] text-white/90 lg:block">
             {CAR_LOAN.points.map((item) => (
@@ -108,6 +108,7 @@ function ReviewsAndOffice() {
         <h2 className="max-w-3xl text-3xl font-bold leading-tight tracking-tight text-white md:text-4xl lg:text-5xl">
           5.0 on Google from 100+ reviews.
         </h2>
+        <p className="mt-3 max-w-3xl text-base text-white/75 md:text-lg">One Google profile covers our car and equipment finance and our home loans.</p>
         <ul className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
           {REVIEWS.map((review) => (
             <li key={review.name} className="w-[82%] shrink-0 snap-center sm:w-[46%] md:w-auto">

@@ -339,7 +339,7 @@ export default function ContactPage() {
                         <span className="block text-xs font-medium text-[#23797A]">Frontline Financial: Asset Solutions</span>
                         <span className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#1C5472]">
                           <Icon d={ICONS.trophy} className="h-3.5 w-3.5 text-[#23797A]" />
-                          FY25 Fintelligence award winner
+                          FY25 award from licensee Fintelligence
                         </span>
                       </span>
                     </button>

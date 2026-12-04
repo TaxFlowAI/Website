@@ -185,6 +185,7 @@ export default function DeanPage() {
               <div>
                 <p className="text-sm font-bold uppercase tracking-widest text-[#00FCB8]">Award Winner FY25</p>
                 <p className="mt-1 text-white">Fintelligence Broker Awards — Vehicle &amp; Equipment Finance</p>
+                <p className="mt-1 text-sm text-white/70">Fintelligence is our credit licensee.</p>
               </div>
             </div>
             <Link href="/assetsolutions" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#00FCB8] hover:underline md:mt-0">

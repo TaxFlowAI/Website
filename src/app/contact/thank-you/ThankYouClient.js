@@ -142,7 +142,7 @@ const isBrokers = team === "brokers";
               <div>
                 <p className="font-bold text-white">Sham</p>
                 <p className="text-sm text-[#39B2B2]">Frontline Financial Asset Solutions</p>
-                <span className="mt-1 inline-block rounded-md border border-[#00FCB8] px-2 py-0.5 text-xs text-[#00FCB8]">🏆 Fintelligence Award Winner FY25</span>
+                <span className="mt-1 inline-block rounded-md border border-[#00FCB8] px-2 py-0.5 text-xs text-[#00FCB8]">🏆 FY25 award from licensee Fintelligence</span>
               </div>
             </div>
             <p className="mt-4 text-sm italic text-gray-400">

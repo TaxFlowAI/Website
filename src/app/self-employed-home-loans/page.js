@@ -275,7 +275,7 @@ export default function SelfEmployedHomeLoansPage() {
             <span className="h-5 w-px bg-[#39B2B2]" aria-hidden />
             <span className="text-white">No Cost to You</span>
             <span className="h-5 w-px bg-[#39B2B2]" aria-hidden />
-            <span className="text-white">5.0 on Google, 100+ Reviews</span>
+            <span className="text-white">5.0 on Google, 100+ Reviews (home &amp; car finance combined)</span>
             <span className="h-5 w-px bg-[#39B2B2]" aria-hidden />
             <span className="text-white">Level 49, 8 Parramatta Square</span>
           </div>

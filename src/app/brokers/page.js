@@ -96,7 +96,7 @@ export default function BrokersPage() {
               <span className="h-5 w-px bg-[#39B2B2]" aria-hidden />
               <span className="text-white">No Cost to You</span>
               <span className="hidden h-5 w-px bg-[#39B2B2] sm:block" aria-hidden />
-              <span className="text-white">5.0 from 100+ Google Reviews</span>
+              <span className="text-white">5.0 from 100+ Google Reviews (home &amp; car finance combined)</span>
             </div>
             <span className="hidden h-5 w-px bg-[#39B2B2] lg:block" aria-hidden />
             <a

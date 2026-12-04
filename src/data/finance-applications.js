@@ -40,7 +40,7 @@ const BROKERS = {
     fullName: "Sham",
     title: "Asset Finance Specialist",
     photo: "/images/avatars/sham.webp",
-    proof: "Winner, Fintelligence Broker Awards FY25, Vehicle and Equipment Finance",
+    proof: "Winner, Fintelligence Broker Awards FY25, Vehicle and Equipment Finance, awarded by our credit licensee",
   },
 };
 
@@ -79,7 +79,7 @@ const hasBusinessUse = (a) =>
 
 /* Shared by every Asset Solutions application */
 const ASSET_INTRO = "A few quick questions, then someone from our team calls you to go through your options across 30+ lenders. Free assessment, no obligation.";
-const ASSET_PROOF = "5.0 stars on Google from 100+ reviews. 30+ lenders.";
+const ASSET_PROOF = "5.0 stars on Google from 100+ reviews (home and car finance combined). 30+ lenders.";
 const ASSET_NEXT_STEPS = [
   { title: "Sign your privacy consent", desc: "We email you a secure link. We need it before we can check your options with lenders, and it includes our Credit Guide and Quote." },
   { title: "We call you", desc: "Someone from our team calls within one business day to go through your situation. Not a call centre." },
@@ -133,7 +133,7 @@ const homeLoan = {
   amountKey: "loanAmount",
   intro:
     "A few quick questions, then someone from our team calls you. You'll talk with Hassan through the process. He has a tax and accounting background and works with 30+ lenders. Free to you, no obligation.",
-  proof: "5.0 stars on Google from 100+ reviews. 30+ lenders.",
+  proof: "5.0 stars on Google from 100+ reviews (home and car finance combined). 30+ lenders.",
   proposalNote: "You'll get a written credit proposal before anything goes to a lender.",
   points: [
     "Self-employed? One year of returns or low doc? It's our specialty",

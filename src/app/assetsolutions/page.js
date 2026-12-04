@@ -154,7 +154,7 @@ export default function AssetSolutionsPage() {
             <span className="h-5 w-px bg-[#39B2B2]" aria-hidden />
             <span className="text-white">30+ Lenders</span>
             <span className="h-5 w-px bg-[#39B2B2]" aria-hidden />
-            <span className="text-white">5.0 from 100+ Google Reviews</span>
+            <span className="text-white">5.0 from 100+ Google Reviews (home &amp; car finance combined)</span>
           </div>
         </div>
       </section>
@@ -308,6 +308,7 @@ export default function AssetSolutionsPage() {
             <p className="mt-3 text-base font-semibold text-white/95 md:text-lg">
               Winner — Vehicle &amp; Equipment Finance
             </p>
+            <p className="mt-2 text-sm text-white/75">Awarded by Fintelligence, our credit licensee.</p>
             <p className="mt-4 max-w-md text-sm text-white/80 md:mt-6">
               Recognised for excellence in car, equipment, and asset finance. We don&apos;t just broker deals — we get you behind the wheel and into the gear you need, fast.
             </p>
@@ -363,11 +364,11 @@ export default function AssetSolutionsPage() {
                 5.0 on Google
               </p>
               <h2 className="mt-3 border-l-4 border-[#00FCB8] pl-4 text-3xl font-bold text-white md:text-4xl">
-                Parramatta&apos;s five-star asset finance broker
+                Parramatta&apos;s five-star finance broker
               </h2>
               <p className="mt-4 max-w-lg text-base text-white/85 md:text-lg">
-                Over one hundred Australians have reviewed us on Google. Our average
-                rating is 5.0.
+                Over one hundred Australians have reviewed Frontline Financial on Google, across our car and
+                equipment finance and our home loans. The average rating is 5.0.
               </p>
             </div>
             <div className="rounded-3xl border border-white/25 bg-white/10 px-10 py-8 text-center shadow-[0_20px_60px_-20px_rgba(10,22,40,0.5)] backdrop-blur-sm sq-glass">

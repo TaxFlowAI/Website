@@ -204,7 +204,7 @@ export default function Home() {
                 </dt>
                 <dd className="min-w-0 text-sm leading-snug">
                   <span className="block text-lg font-bold leading-tight">Award winner</span>
-                  <span className="text-white/85">Fintelligence FY25, Vehicle and Equipment Finance</span>
+                  <span className="text-white/85">Vehicle &amp; Equipment Finance, Fintelligence FY25 (Asset Solutions&apos; licensee)</span>
                 </dd>
               </div>
               <div className="flex min-w-0 flex-col justify-center p-4">
@@ -448,6 +448,7 @@ export default function Home() {
             <p className="mt-3 text-base font-semibold text-white/95 md:text-lg">
               Winner — Vehicle &amp; Equipment Finance
             </p>
+            <p className="mt-2 text-sm text-white/75">Awarded by Fintelligence, the credit licensee of Frontline Financial: Asset Solutions.</p>
             <p className="mt-4 max-w-md text-sm text-white/80 md:mt-6">
               Recognised for excellence in car, equipment, and asset finance. We don&apos;t just broker deals — we get you behind the wheel and into the gear you need, fast.
             </p>

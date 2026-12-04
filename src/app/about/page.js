@@ -371,7 +371,7 @@ export default function AboutPage() {
             <p className="mt-2 text-lg text-[#39B2B2]">Winner — Vehicle & Equipment Finance</p>
             <div className="mx-auto my-6 h-px w-16 bg-[#00FCB8]" aria-hidden />
             <p className="text-sm leading-relaxed text-[#39B2B2]">
-              Awarded to Sham at Frontline Financial Asset Solutions for outstanding performance in vehicle and equipment finance — recognising exceptional client outcomes and consistent excellence in asset finance broking.
+              Awarded to Sham at Frontline Financial Asset Solutions for outstanding performance in vehicle and equipment finance — recognising exceptional client outcomes and consistent excellence in asset finance broking. Fintelligence is the credit licensee of Frontline Financial: Asset Solutions.
             </p>
           </div>
         </div>

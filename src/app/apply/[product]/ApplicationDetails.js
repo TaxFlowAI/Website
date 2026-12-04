@@ -164,7 +164,7 @@ export function AwardAndBroker({ app }) {
                   className="h-auto w-full"
                 />
                 <figcaption className="p-4 text-sm text-[#1C5472]">
-                  <span className="font-bold">Winner, Fintelligence Broker Awards FY25,</span> Vehicle and Equipment Finance.{" "}
+                  <span className="font-bold">Winner, Fintelligence Broker Awards FY25,</span> Vehicle and Equipment Finance. Fintelligence is our credit licensee.{" "}
                   <a
                     href="https://fintelligence.com.au/customer-success-story-frontline-financial-group/"
                     target="_blank"

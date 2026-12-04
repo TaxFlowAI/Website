@@ -33,8 +33,8 @@ export default function CarLoanPage() {
               obligation.
             </p>
             <p className="mt-5 text-sm text-white/85">
-              <span className="text-[#FFD700]" aria-hidden>★★★★★</span> 5.0 stars on Google from 100+ reviews. Winner,
-              Fintelligence Broker Awards FY25, Vehicle and Equipment Finance.
+              <span className="text-[#FFD700]" aria-hidden>★★★★★</span> 5.0 stars on Google from 100+ reviews (home and car finance combined). Winner,
+              Fintelligence Broker Awards FY25, Vehicle and Equipment Finance, awarded by our credit licensee.
             </p>
             <ul className="mx-auto mt-6 hidden max-w-md space-y-2.5 text-left text-[15px] text-white/85 lg:block">
               {POINTS.map((item) => (
